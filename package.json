@@ -61,7 +61,9 @@
 		"@effected/plugin": "catalog:effected",
 		"@okfit/plugin": "^0.6.1",
 		"@savvy-web/silk": "^5.1.12",
-		"@vitest-agent/plugin": "^6.2.3"
+		"@vitest-agent/plugin": "catalog:vitest-agent",
+		"@vitest/coverage-v8": "catalog:vitest",
+		"vitest": "catalog:vitest"
 	},
 	"engines": {
 		"node": ">=24.11.0"

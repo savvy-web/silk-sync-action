@@ -32,6 +32,10 @@ export default defineSchemastore({
 		"silk.config.schema": {
 			schema: SilkConfig,
 			layout: "flat",
+			// Unversioned by design, so there is no version a contract change
+			// could bump: "open" keeps rewriting it in place, where the default
+			// "semantic" rules would refuse every contract change outright.
+			drift: "open",
 			rootAnnotations: {
 				title: "Silk Sync Configuration",
 				description:
