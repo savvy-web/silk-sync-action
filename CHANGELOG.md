@@ -1,5 +1,15 @@
 # @savvy-web/pnpm-module-template
 
+## 1.4.55
+
+### Dependencies
+
+| Dependency | Type | Action | From | To |
+| --- | --- | --- | --- | --- |
+| @effected/github | dependency | updated | ^0.34.1 | ^0.35.0 |
+| @effected/github-actions | dependency | updated | ^0.38.8 | ^0.38.10 |
+| @effected/glob | dependency | updated | ^0.23.1 | ^0.23.2 |
+
 ## 1.4.54
 
 ### Dependencies
