@@ -8,12 +8,15 @@ importers:
       '@effected/pnpm-plugin-effected':
         specifier: 0.29.2
         version: 0.29.2
+      '@okfit/pnpm-plugin-okfit':
+        specifier: 0.1.2
+        version: 0.1.2
       '@savvy-web/pnpm-plugin-silk':
         specifier: 0.57.3
         version: 0.57.3
       '@vitest-agent/pnpm-plugin-vitest-agent':
-        specifier: 0.1.5
-        version: 0.1.5
+        specifier: 0.1.7
+        version: 0.1.7
     packageManagerDependencies:
       pnpm:
         specifier: 12.26.0
@@ -23,6 +26,9 @@ packages:
 
   '@effected/pnpm-plugin-effected@0.29.2':
     resolution: {integrity: sha512-7EhbejwvIQnN01cBuomGvd59aV+unkvP5WCUyYzOIZAdDByoif2fX5zrEpa1CLefGNUjKZtwFP8gw+aQRmWTkg==}
+
+  '@okfit/pnpm-plugin-okfit@0.1.2':
+    resolution: {integrity: sha512-JvlYUBO4GL6VHSveHGDPQ5xxtu4ojch9s4WSAHaEMxFCR4WmZbKLICCNrZWZ8WBbNqic5JSZnz9zn+BxbQRyDQ==}
 
   '@pnpm/exe.android-arm64@12.26.0':
     resolution: {integrity: sha512-OY1jWzRb3IfN1Z5+IyILgc9LW7M0z5PGGnqrSS3g5f28Eu1g1eKEVlS8wtBfpn4isxtmmYD8xCIfwXZNpdvsbw==}
@@ -115,8 +121,8 @@ packages:
   '@savvy-web/pnpm-plugin-silk@0.57.3':
     resolution: {integrity: sha512-G61VuaDmeRXeyg5XezbjCIF3nT0+KQssr1GIVRaLz9XfyvnH28PqBoY+yHi9hDGxn+3xQSc4Ol+3NECiYc3VzA==}
 
-  '@vitest-agent/pnpm-plugin-vitest-agent@0.1.5':
-    resolution: {integrity: sha512-IV3XyQY9iwpkYKzc48oJBYAysWw3JNtpym+RhO/WHq7SBS0NmgRuSMmX6qU1Lvq9/6l5wR/KBl6fMqAdVVbpLQ==}
+  '@vitest-agent/pnpm-plugin-vitest-agent@0.1.7':
+    resolution: {integrity: sha512-GnbCbW8LGSJXoErJajsDHcjZ7qqYhFOd3Y0tJO1/J9aRgu6QeWayjS9y4ttXcm1BxgfDOfsohdtcyKh02Gguqw==}
 
   pnpm@12.26.0:
     resolution: {integrity: sha512-W05eCOcD3LyL/gkedH0c9ws0Sdlto5E3sFDLSQTz6qTOPPnkX7CaMpCmTwPY6LNw+VuQ75qTf9APs5+DNINFqQ==}
@@ -126,6 +132,8 @@ packages:
 snapshots:
 
   '@effected/pnpm-plugin-effected@0.29.2': {}
+
+  '@okfit/pnpm-plugin-okfit@0.1.2': {}
 
   '@pnpm/exe.android-arm64@12.26.0':
     optional: true
@@ -177,7 +185,7 @@ snapshots:
 
   '@savvy-web/pnpm-plugin-silk@0.57.3': {}
 
-  '@vitest-agent/pnpm-plugin-vitest-agent@0.1.5': {}
+  '@vitest-agent/pnpm-plugin-vitest-agent@0.1.7': {}
 
   pnpm@12.26.0:
     optionalDependencies:
@@ -240,16 +248,17 @@ catalogs:
     effect:
       specifier: 4.2.0
       version: 4.2.0
-  vitest:
-    '@vitest/coverage-v8':
-      specifier: ^5.1.2
-      version: 5.1.2
-    vitest:
-      specifier: ^5.1.2
-      version: 5.1.2
+  okfit:
+    '@okfit/plugin':
+      specifier: ^0.6.5
+      version: 0.6.6
+  silk:
+    '@savvy-web/silk':
+      specifier: ^5.1.16
+      version: 5.1.16
   vitest-agent:
     '@vitest-agent/plugin':
-      specifier: ^6.3.2
+      specifier: ^6.3.4
       version: 6.3.4
 
 overrides:
@@ -286,7 +295,7 @@ overrides:
   '@effected/*>@effect/vitest': 4.2.0
   '@effected/*>effect': 4.2.0
 
-pnpmfileChecksum: sha256-Zc/YRPBH3jCok9yD6LN9nDHf3XdJnWSpBmhuWcaob30=
+pnpmfileChecksum: sha256-zpPFclZZ2bTstfDsKgYaB8LD7OruLtbHbuhRKKFwins=
 
 importers:
 
@@ -327,20 +336,14 @@ importers:
         specifier: catalog:effected
         version: 0.8.2(@effect/tsgo@0.74.4)(@types/node@26.6.11)(effect@4.2.0)(tsx@4.23.15)(typescript@7.1.0-beta)
       '@okfit/plugin':
-        specifier: ^0.6.6
+        specifier: catalog:okfit
         version: 0.6.6(@effected/memfs@0.31.0(effect@4.2.0))(redis@6.4.0)
       '@savvy-web/silk':
-        specifier: ^5.1.16
+        specifier: catalog:silk
         version: 5.1.16(@changesets/cli@3.1.0)(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@7.1.0-beta))(@commitlint/config-conventional@21.3.0)(@types/bun@1.4.5)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/expect@5.1.2)(husky@9.1.7)(lint-staged@17.6.3)(markdownlint-cli2-formatter-codequality@0.0.8(markdownlint-cli2@0.24.2(supports-color@8.1.1)))(markdownlint-cli2@0.24.2(supports-color@8.1.1))(react@19.3.1)(redis@6.4.0)(tsx@4.23.15)(turbo@2.11.13)(typescript@7.1.0-beta)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2)
       '@vitest-agent/plugin':
         specifier: catalog:vitest-agent
         version: 6.3.4(@effected/jsonc@0.26.0(effect@4.2.0))(@effected/toml@0.23.0(effect@4.2.0))(@effected/yaml@0.32.0(effect@4.2.0))(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(ink@8.0.0(react@19.3.1))(react@19.3.1)(redis@6.4.0)(vitest@5.1.2)
-      '@vitest/coverage-v8':
-        specifier: catalog:vitest
-        version: 5.1.2(vitest@5.1.2)
-      vitest:
-        specifier: catalog:vitest
-        version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
 packages:
 

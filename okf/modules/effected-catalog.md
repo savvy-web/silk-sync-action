@@ -7,7 +7,7 @@ resource: ../../pnpm-workspace.yaml
 status: draft
 generated:
   by: okfit/claude-code
-  at: 2026-12-01T08:22:32Z
+  at: 2026-12-04T01:30:07Z
 tags: [deps, compat]
 sources:
   - id: workspace
@@ -16,18 +16,18 @@ sources:
     resource: ../../package.json
 x-okfit-integrity:
   generated:
-    body: 27b61ae1c93a78a6
+    body: 20d99f05b885aec9
 ---
 
 # effected catalog
 
-`pnpm-workspace.yaml` lists `@effected/pnpm-plugin-effected` under `configDependencies`.[^workspace] Every runtime dependency in `package.json`, and `@effected/plugin` among the devDependencies, is written `catalog:effected`, so this one pin decides the `effect` version (exactly `4.1.7` today) and every kit version.[^manifest]
+`pnpm-workspace.yaml` lists `@effected/pnpm-plugin-effected` under `configDependencies`.[^workspace] Every runtime dependency in `package.json`, and `@effected/plugin` among the devDependencies, is written `catalog:effected`, so this one pin decides the `effect` version (exactly `4.2.0` today) and every kit version.[^manifest]
 
 Bumping the pin requires dropping `pnpm-lock.yaml` and reinstalling: the lockfile's first document pins config dependencies independently of the workspace file, so a plain `pnpm install` after a bump keeps the old versions and reports success.
 
 Exactly one `effect` must resolve. Two copies turn every `Context.Service` tag into two distinct tags, and the type errors read like an API change rather than a duplicate.
 
-The catalog serves only the Effect family, the kit and the build toolchain. Vitest comes from a second config dependency, `@vitest-agent/pnpm-plugin-vitest-agent`, as `catalog:vitest`.[^workspace]
+The catalog serves only the Effect family, the kit and the build toolchain. Vitest comes from a second config dependency, `@vitest-agent/pnpm-plugin-vitest-agent`, which public-hoists `vitest`, `@vitest/*` and `vite`, so the manifest declares only `@vitest-agent/plugin` (`catalog:vitest-agent`).[^workspace]
 
 The vendored read-only trees `.repos/effect` and `.repos/effected` are the API authority for this pin; re-pin them when the catalog moves.
 
