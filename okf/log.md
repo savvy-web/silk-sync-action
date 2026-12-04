@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04
+
+* Updated The effected catalog plugin pins the whole Effect and kit family
+
 ## 2026-12-01
 
 * Updated The effected catalog plugin pins the whole Effect and kit family

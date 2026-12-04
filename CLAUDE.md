@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Silk Sync Action** is a GitHub Action that synchronizes repository settings, labels, and GitHub Projects V2 linking across a GitHub organization. It reads a centralized JSON config file (`silk.config.json`) and applies it to discovered repositories.
 
-Built with **Effect v4** (`effect@4.1.7` via `catalog:effected`, served by the `@effected/pnpm-plugin-effected` config dependency, which pins the Effect family at exact versions) on top of the **`@effected/*`** kit and bundled with **`effected action build`** (from `@effected/plugin`, configured by the `[action]` table in `effected.toml`). Runs as a three-phase `node24` action: `pre` (App token provisioning) -> `main` (sync) -> `post` (token revocation).
+Built with **Effect v4** (`effect@4.2.0` via `catalog:effected`, served by the `@effected/pnpm-plugin-effected` config dependency, which pins the Effect family at exact versions) on top of the **`@effected/*`** kit and bundled with **`effected action build`** (from `@effected/plugin`, configured by the `[action]` table in `effected.toml`). Runs as a three-phase `node24` action: `pre` (App token provisioning) -> `main` (sync) -> `post` (token revocation).
 
 Three kit packages carry the service layer:
 
@@ -22,7 +22,7 @@ The action previously ran on `@savvy-web/github-action-effects@3`, which is **de
 
 **For detailed architecture:** the OKF bundle at `okf/` (start at `okf/index.md`; config in `.config/okfit.toml`) — the module, the action and config contracts, the token-lifecycle and sync-run flows, the decisions behind the kit service layer, and the gotchas. Load the relevant concept when modifying sync workflow logic, adding sync capabilities, debugging GitHub API interactions, or understanding the kit service layer.
 
-**Effect v4 API authority:** `.repos/effect` — vendored read-only Effect source pinned to `effect@4.1.7` (matching `catalog:effected`) with v3→v4 migration notes. **Kit API authority:** `.repos/effected`, pinned to `@effected/github-actions@0.38.8`; each package's `CLAUDE.md` is the intended usage and `packages/<name>/src/index.ts` is the real export surface. Consult both rather than memory.
+**Effect v4 API authority:** `.repos/effect` — vendored read-only Effect source pinned to `effect@4.2.0` (matching `catalog:effected`) with v3→v4 migration notes. **Kit API authority:** `.repos/effected`, pinned to `@effected/github-actions@0.39.0`; each package's `CLAUDE.md` is the intended usage and `packages/<name>/src/index.ts` is the real export surface. Consult both rather than memory.
 
 ## Commands
 
@@ -32,7 +32,7 @@ The action previously ran on `@savvy-web/github-action-effects@3`, which is **de
 pnpm run lint              # Check code with Biome
 pnpm run lint:fix          # Auto-fix lint issues
 pnpm run lint:md           # Markdown linting
-pnpm run typecheck         # Type-check via Turbo (runs tsc --noEmit)
+pnpm run typecheck         # Type-check via Turbo (runs effect-tsgo tsc --noEmit)
 pnpm run test              # Run all tests
 pnpm run test:watch        # Run tests in watch mode
 pnpm run test:coverage     # Run tests with coverage report
@@ -53,7 +53,7 @@ Build entries, `[action.build]` and `[action.persistLocal]` live in `effected.to
 
 The schema config keeps the document **unversioned at the repo root** (key `silk.config.schema`, `outputDir: "../.."`, flat layout), because user configs pin `https://raw.githubusercontent.com/savvy-web/silk-sync-action/main/silk.config.schema.json`. A `biome.json` override sets `expand: "always"` on that file so Biome agrees with the schema writer's layout.
 
-Output: `dist/pre.js`, `dist/main.js`, `dist/post.js` (~519 kB main, ~356 kB pre/post on Effect 4.1.7 under rolldown) plus `dist/package.json`. The kit's confinement invariants hold in the bundle: zero occurrences of `azure`, `cyclonedx`, `sigstore` or `xmlbuilder` in any entry. `dist/` is committed.
+Output: `dist/pre.js`, `dist/main.js`, `dist/post.js` (~549 kB main, ~380 kB pre/post on Effect 4.2.0 under rolldown) plus `dist/package.json`. The kit's confinement invariants hold in the bundle: zero occurrences of `azure`, `cyclonedx`, `sigstore` or `xmlbuilder` in any entry. `dist/` is committed.
 
 ### Running a Single Test
 
@@ -128,12 +128,13 @@ Each push is guarded: if the remote `v<major>` tag or `dev` already points at it
 ### Code Quality
 
 - **Biome**: Linting and formatting
+- **Effect language service**: `types:check` runs `effect-tsgo tsc --noEmit` (`@effect/tsgo`, served by `catalog:effected` alongside a matching `typescript`), and `tsconfig.json` extends the kit's rule profile `@effected/plugin/tsconfig/effect.json` after `action.json`. An Effect rule error (e.g. `floatingEffect` in `src/`) fails the typecheck; silence a deliberate one with `// @effect-diagnostics-next-line <rule>:off` plus a reason, never `@ts-expect-error`. Never run `effect-tsgo patch` or `effect-tsgo setup` under pnpm
 - **Commitlint**: Conventional commits with DCO signoff
 - **Husky**: pre-commit (lint-staged), commit-msg, pre-push (tests)
 
 ### Testing
 
-- **Vitest** with v8 coverage, `pool: "forks"` for Effect-TS compatibility. `vitest`, `@vitest/coverage-v8` and `@vitest-agent/plugin` are direct devDependencies on `catalog:vitest` / `catalog:vitest-agent`, served by the `@vitest-agent/pnpm-plugin-vitest-agent` config dependency: `@savvy-web/pnpm-plugin-silk` stopped hoisting Vitest at 0.57.0, so without the direct declaration `types:check` cannot find `vitest`. Plain vitest (`describe`/`it`/`expect` + `Effect.runPromise`), **not** `@effect/vitest` — the port moved the doubles, not the runner, deliberately: converting both at once installs a virtual `TestClock` across the suite that was the port's only characterization gate.
+- **Vitest** with v8 coverage, `pool: "forks"` for Effect-TS compatibility. `@vitest-agent/plugin` is a direct devDependency on `catalog:vitest-agent`; `vitest` and `@vitest/coverage-v8` are not declared, because the `@vitest-agent/pnpm-plugin-vitest-agent` config dependency (from 0.1.7) public-hoists `vitest`, `@vitest/*` and `vite` to the root, which is how `types:check` finds `vitest`. `@okfit/plugin` and `@savvy-web/silk` are on `catalog:okfit` / `catalog:silk` from their own config dependencies. Plain vitest (`describe`/`it`/`expect` + `Effect.runPromise`), **not** `@effect/vitest` — the port moved the doubles, not the runner, deliberately: converting both at once installs a virtual `TestClock` across the suite that was the port's only characterization gate.
 - **Tests live in `__test__/`, mirroring `src/`** (`__test__/sync/labels.test.ts` covers `src/sync/labels.ts`) — never colocated, which is the layout `@effected/plugin/tsconfig/action.json` already includes. `src/` therefore holds only shipped code. Note this does **not** currently buy build-cache isolation: `build:prod` `dependsOn` `types:check`, `types:check` must cover `__test__`, and a dependency's hash feeds the dependent's, so a test edit still invalidates the bundle. Narrowing `build:prod`'s own `inputs` does nothing about that — measured, not assumed.
 - **There is no `/testing` subpath.** Every service ships its own `makeTest(overrides?)` / `layerTest(overrides?)`, and an unstubbed member **dies naming itself** — which is what makes a partial double proof that a test touches nothing it did not stub. `ActionOutputs.layerTest`, `ActionState.layerTest`, `ActionLogger.layerTest`, `ActionEnvironment.layerTest`, `GitHubApp.layerTest`.
 - **`__test__/test-support.ts`'s `githubTestLayer`** is the shared GitHub stack: recorded responses keyed by **route literal** through `GitHubClient.layerFixture` (which pages them for real, through the same engine the live client uses), the **real** `GitHubRepository` / `GitHubIssue` layers over it, and a `Repo`. GraphQL is scripted by document name on top, because an unscripted document in `layerFixture` is a **defect** and every GraphQL failure path here is a recovered *failure*.
