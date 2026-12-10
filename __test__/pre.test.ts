@@ -20,7 +20,7 @@ const arrange = (options: {
 }) =>
 	Layer.mergeAll(
 		ActionInput.layer({ "app-client-id": "cid", "app-private-key": "pk" }),
-		ActionEnvironment.layerTest({ GITHUB_REPOSITORY: "acme/silk", GITHUB_REPOSITORY_OWNER: "acme" }),
+		ActionEnvironment.layerTest({ GITHUB_REPOSITORY_OWNER: "acme" }),
 		ActionOutputs.layerTest({
 			setSecret: (value) =>
 				Effect.sync(() => {
