@@ -1,5 +1,17 @@
 # @savvy-web/pnpm-module-template
 
+## 1.4.61
+
+### Refactoring
+
+- The `pre` and `main` steps now read only `GITHUB_REPOSITORY_OWNER` from the runner context instead of decoding the whole `github` context, using `ActionEnvironment.pickGitHub` from `@effected/github-actions` 0.42. On a GitHub-hosted or self-hosted runner nothing changes, because every context variable is set. [#530][#530]
+
+### Thanks
+
+Thanks to [@spencerbeggs](https://github.com/spencerbeggs) for their contributions!
+
+[#530]: https://github.com/savvy-web/silk-sync-action/pull/530
+
 ## 1.4.60
 
 ### Dependencies
