@@ -43,7 +43,7 @@ const arrange = (options: {
 }) =>
 	Layer.mergeAll(
 		ActionInput.layer(options.inputs),
-		ActionEnvironment.layerTest({ GITHUB_REPOSITORY: "acme/a", GITHUB_REPOSITORY_OWNER: "acme" }),
+		ActionEnvironment.layerTest({ GITHUB_REPOSITORY_OWNER: "acme" }),
 		options.logger ?? ActionLogger.layerTest(),
 		ActionOutputs.layerTest({
 			set: (name, value) =>

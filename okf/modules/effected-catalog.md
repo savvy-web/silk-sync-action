@@ -7,7 +7,7 @@ resource: ../../pnpm-workspace.yaml
 status: draft
 generated:
   by: okfit/claude-code
-  at: 2026-12-04T01:30:07Z
+  at: 2026-12-10T04:28:14Z
 tags: [deps, compat]
 sources:
   - id: workspace
@@ -16,12 +16,12 @@ sources:
     resource: ../../package.json
 x-okfit-integrity:
   generated:
-    body: 20d99f05b885aec9
+    body: ce6dc7c75625bf8c
 ---
 
 # effected catalog
 
-`pnpm-workspace.yaml` lists `@effected/pnpm-plugin-effected` under `configDependencies`.[^workspace] Every runtime dependency in `package.json`, and `@effected/plugin` among the devDependencies, is written `catalog:effected`, so this one pin decides the `effect` version (exactly `4.2.0` today) and every kit version.[^manifest]
+`pnpm-workspace.yaml` lists `@effected/pnpm-plugin-effected` under `configDependencies`.[^workspace] Every runtime dependency in `package.json`, and `@effected/plugin` among the devDependencies, is written `catalog:effected`, so this one pin decides the `effect` version (exactly `4.2.1` today) and every kit version.[^manifest]
 
 Bumping the pin requires dropping `pnpm-lock.yaml` and reinstalling: the lockfile's first document pins config dependencies independently of the workspace file, so a plain `pnpm install` after a bump keeps the old versions and reports success.
 

@@ -25,7 +25,9 @@ export const pre = Effect.gen(function* () {
 	const privateKey = yield* ActionInput.redacted("app-private-key");
 	// The installation is resolved by owner, matching the pre-port behavior; an
 	// App installed in more than one account would otherwise pick its only one.
-	const { repositoryOwner: owner } = yield* Effect.flatMap(ActionEnvironment, (env) => env.github);
+	const { repositoryOwner: owner } = yield* Effect.flatMap(ActionEnvironment, (env) =>
+		env.pickGitHub("repositoryOwner"),
+	);
 
 	yield* Effect.logInfo("Generating GitHub App installation token...");
 	const token = yield* GitHubToken.provision({

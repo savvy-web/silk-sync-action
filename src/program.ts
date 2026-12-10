@@ -28,7 +28,7 @@ export const program = Effect.gen(function* () {
 	const inputs = yield* parseInputs;
 	// The org to sync is the org the workflow runs in. `ActionEnvironment` is the
 	// one thing that reads `process.env`, and it is already in `ActionServices`.
-	const { repositoryOwner: org } = yield* Effect.flatMap(ActionEnvironment, (env) => env.github);
+	const { repositoryOwner: org } = yield* Effect.flatMap(ActionEnvironment, (env) => env.pickGitHub("repositoryOwner"));
 
 	const config = yield* ConfigFile.read(inputs.configFile, { schema: SilkConfig, codec: JsonCodec });
 	yield* Effect.logInfo(`Config loaded: ${config.labels.length} labels`);
