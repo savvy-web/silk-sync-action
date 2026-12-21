@@ -1,5 +1,23 @@
 # @savvy-web/pnpm-module-template
 
+## 1.4.65
+
+### Dependencies
+
+| Dependency | Type | Action | From | To |
+| --- | --- | --- | --- | --- |
+| @effected/config-file | dependency | updated | ^0.43.1 | ^0.43.2 |
+| @effected/github | dependency | updated | ^0.41.0 | ^0.42.0 |
+| @effected/github-actions | dependency | updated | ^0.46.6 | ^0.46.7 |
+
+[#547][#547]
+
+### Thanks
+
+Thanks to [@savvy-web-bot](https://github.com/apps/savvy-web-bot) for their contributions!
+
+[#547]: https://github.com/savvy-web/silk-sync-action/pull/547
+
 ## 1.4.64
 
 ### Dependencies
